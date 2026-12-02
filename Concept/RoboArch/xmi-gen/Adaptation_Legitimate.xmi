@@ -12,11 +12,11 @@
     <events name="verifyPlan"/>
     <events name="planAccepted"/>
     <events name="planRejected"/>
-    <interfaces href="Types.xmi#//@interfaces.5"/>
-    <interfaces href="Types.xmi#//@interfaces.14"/>
-    <interfaces href="Types.xmi#//@interfaces.23"/>
-    <interfaces href="Types.xmi#//@interfaces.18"/>
-    <interfaces href="Types.xmi#//@interfaces.24"/>
+    <interfaces href="Types.xmi#//@interfaces.17"/>
+    <interfaces href="Types.xmi#//@interfaces.9"/>
+    <interfaces href="Types.xmi#//@interfaces.20"/>
+    <interfaces href="Types.xmi#//@interfaces.21"/>
+    <interfaces href="Types.xmi#//@interfaces.27"/>
     <nodes xsi:type="robochart:Initial" name="i0"/>
     <nodes xsi:type="robochart:State" name="Initialise"/>
     <nodes xsi:type="robochart:State" name="WaitForSignal"/>

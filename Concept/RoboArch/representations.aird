@@ -7,4 +7,24 @@
   <semanticResources>platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/set_toolkit.rct</semanticResources>
   <semanticResources>platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/function_toolkit.rct</semanticResources>
   <semanticResources>screw-detection.rac</semanticResources>
+  <semanticResources>xmi-gen/Adaptation.xmi</semanticResources>
+  <semanticResources>xmi-gen/Types.xmi</semanticResources>
+  <semanticResources>xmi-gen/Adaptation_Monitor.xmi</semanticResources>
+  <semanticResources>xmi-gen/Adaptation_Legitimate.xmi</semanticResources>
+  <semanticResources>xmi-gen/Adaptation_Knowledge.xmi</semanticResources>
+  <semanticResources>xmi-gen/Adaptation_Plan.xmi</semanticResources>
+  <semanticResources>xmi-gen/Adaptation_Execute.xmi</semanticResources>
+  <semanticResources>xmi-gen/Adaptation_Analyse.xmi</semanticResources>
+  <semanticResources>xmi-gen/Screwdetection.xmi</semanticResources>
+  <semanticResources>xmi-gen/screw-detection.xmi</semanticResources>
+  <semanticResources>rct-gen/Adaptation.rct</semanticResources>
+  <semanticResources>rct-gen/Adaptation_Analyse.rct</semanticResources>
+  <semanticResources>rct-gen/Adaptation_Execute.rct</semanticResources>
+  <semanticResources>rct-gen/Adaptation_Knowledge.rct</semanticResources>
+  <semanticResources>rct-gen/Adaptation_Legitimate.rct</semanticResources>
+  <semanticResources>rct-gen/Adaptation_Monitor.rct</semanticResources>
+  <semanticResources>rct-gen/Adaptation_Plan.rct</semanticResources>
+  <semanticResources>rct-gen/Screwdetection.rct</semanticResources>
+  <semanticResources>rct-gen/Types.rct</semanticResources>
+  <semanticResources>rct-gen/screw-detection.rct</semanticResources>
 </viewpoint:DAnalysis>

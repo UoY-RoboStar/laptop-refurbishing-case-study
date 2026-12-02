@@ -65,6 +65,8 @@ datatype ScrewImageData {
 	screwsDetected : Seq(EstimatedPosition)
 }
 
+function detectScrews(image : ImageData, model : VisionModel) : Seq(EstimatedPosition) {}
+
 layer ScrewDetection : ControlLayer {
 	requires Movement
 	uses ArmSensors
@@ -85,6 +87,8 @@ enumeration AdaptationPlan {
 	StopRobot
 }
 
+function idealLightRange(model : VisionModel) : real * real {}
+
 layer Adaptation : PlanningLayer {
 	inputs = imageTaken : ScrewImageData, modelChanged : VisionModel;
 	outputs = newPlan : AdaptationPlan;
@@ -100,7 +104,8 @@ layer Adaptation : PlanningLayer {
 	}
 	analyse {
 		// compute average uncertainty and check against threshold
-		analysis_results = averageUncertainty : nat;
+		analysis_results = averageUncertainty : real;
+		analysis_results = latestImage : ScrewImageData; // cached so we know what to use for planning
 	}
 	plan {
 		// estimate light level, pick new model that works best for that light level,

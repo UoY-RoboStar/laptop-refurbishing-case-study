@@ -93,17 +93,46 @@ package Adaptation_Knowledge import Types::* stm Adaptation_Knowledge {
 		trigger get_averageUncertainty_ext
 		action averageUncertainty_ext ! averageUncertainty_var
 	}
+	transition latestImage_get_trans {
+		from Knowledge
+		to Knowledge
+		trigger get_latestImage
+		action latestImage ! latestImage_var
+	}
+	transition latestImage_set_trans {
+		from Knowledge
+		to Knowledge
+		trigger set_latestImage ? latestImage_var
+	}
+	transition latestImage_ext_trans {
+		from Knowledge
+		to Knowledge
+		trigger get_latestImage_ext
+		action latestImage_ext ! latestImage_var
+	}
 	transition averageUncertainty_get_Plan_trans {
 		from Knowledge
 		to Knowledge
 		trigger get_averageUncertainty_Plan
 		action averageUncertainty_Plan ! averageUncertainty_var
 	}
+	transition latestImage_get_Plan_trans {
+		from Knowledge
+		to Knowledge
+		trigger get_latestImage_Plan
+		action latestImage_Plan ! latestImage_var
+	}
 	transition averageUncertainty_get_Legitimate_trans {
 		from Knowledge
 		to Knowledge
 		trigger get_averageUncertainty_Legitimate
 		action averageUncertainty_Legitimate ! averageUncertainty_var
+	}
+	transition latestImage_get_Legitimate_trans {
+		from Knowledge
+		to Knowledge
+		trigger get_latestImage_Legitimate
+		action latestImage_Legitimate ! latestImage_var
 	}
 	transition triedThirdModel_get_trans {
 		from Knowledge

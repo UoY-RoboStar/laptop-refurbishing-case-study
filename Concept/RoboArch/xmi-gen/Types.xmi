@@ -95,39 +95,40 @@
       </type>
     </events>
   </interfaces>
-  <interfaces name="Adaptation_RecordedData_Analyse_events">
-    <events name="images_Analyse">
+  <interfaces name="IAdaptation"/>
+  <interfaces name="Adaptation_VerificationInfo">
+    <variableList>
+      <vars name="newAverageUncertainty_var">
+        <type xsi:type="robochart:TypeRef">
+          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+        </type>
+      </vars>
+    </variableList>
+    <variableList>
+      <vars name="newPosition_var">
+        <type xsi:type="robochart:ProductType">
+          <types xsi:type="robochart:TypeRef">
+            <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+          </types>
+          <types xsi:type="robochart:TypeRef">
+            <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+          </types>
+          <types xsi:type="robochart:TypeRef">
+            <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+          </types>
+        </type>
+      </vars>
+    </variableList>
+  </interfaces>
+  <interfaces name="Adaptation_RecordedData_set_events">
+    <events name="set_images">
       <type xsi:type="robochart:SeqType">
         <domain xsi:type="robochart:TypeRef" ref="//@types.3"/>
       </type>
     </events>
-    <events name="get_images_Analyse"/>
-    <events name="currentModel_Analyse">
+    <events name="set_currentModel">
       <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
     </events>
-    <events name="get_currentModel_Analyse"/>
-  </interfaces>
-  <interfaces name="Adaptation_VerificationInfo_events">
-    <events name="newAverageUncertainty">
-      <type xsi:type="robochart:TypeRef">
-        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-      </type>
-    </events>
-    <events name="get_newAverageUncertainty"/>
-    <events name="newPosition">
-      <type xsi:type="robochart:ProductType">
-        <types xsi:type="robochart:TypeRef">
-          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-        </types>
-        <types xsi:type="robochart:TypeRef">
-          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-        </types>
-        <types xsi:type="robochart:TypeRef">
-          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-        </types>
-      </type>
-    </events>
-    <events name="get_newPosition"/>
   </interfaces>
   <interfaces name="Adaptation_RecordedData_ext_events">
     <events name="images_ext">
@@ -140,170 +141,6 @@
       <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
     </events>
     <events name="get_currentModel_ext"/>
-  </interfaces>
-  <interfaces name="Adaptation_Inputs">
-    <events name="imageTaken">
-      <type xsi:type="robochart:TypeRef" ref="//@types.3"/>
-    </events>
-    <events name="modelChanged">
-      <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
-    </events>
-  </interfaces>
-  <interfaces name="Adaptation_Outputs">
-    <events name="newPlan">
-      <type xsi:type="robochart:TypeRef" ref="//@types.4"/>
-    </events>
-  </interfaces>
-  <interfaces name="Adaptation_InputFlags">
-    <variableList>
-      <vars name="imageTaken_flag">
-        <type xsi:type="robochart:TypeRef">
-          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/boolean"/>
-        </type>
-      </vars>
-    </variableList>
-    <variableList>
-      <vars name="modelChanged_flag">
-        <type xsi:type="robochart:TypeRef">
-          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/boolean"/>
-        </type>
-      </vars>
-    </variableList>
-  </interfaces>
-  <interfaces name="Adaptation_AnalysisResults_Plan_events">
-    <events name="averageUncertainty_Plan">
-      <type xsi:type="robochart:TypeRef">
-        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/nat"/>
-      </type>
-    </events>
-    <events name="get_averageUncertainty_Plan"/>
-  </interfaces>
-  <interfaces name="Adaptation_RecordedData_set_events">
-    <events name="set_images">
-      <type xsi:type="robochart:SeqType">
-        <domain xsi:type="robochart:TypeRef" ref="//@types.3"/>
-      </type>
-    </events>
-    <events name="set_currentModel">
-      <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
-    </events>
-  </interfaces>
-  <interfaces name="Adaptation_AnalysisResults_set_events">
-    <events name="set_averageUncertainty">
-      <type xsi:type="robochart:TypeRef">
-        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/nat"/>
-      </type>
-    </events>
-  </interfaces>
-  <interfaces name="Adaptation_RecordedData_Plan_events">
-    <events name="images_Plan">
-      <type xsi:type="robochart:SeqType">
-        <domain xsi:type="robochart:TypeRef" ref="//@types.3"/>
-      </type>
-    </events>
-    <events name="get_images_Plan"/>
-    <events name="currentModel_Plan">
-      <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
-    </events>
-    <events name="get_currentModel_Plan"/>
-  </interfaces>
-  <interfaces name="Adaptation_VerificationInfo_set_events">
-    <events name="set_newAverageUncertainty">
-      <type xsi:type="robochart:TypeRef">
-        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-      </type>
-    </events>
-    <events name="set_newPosition">
-      <type xsi:type="robochart:ProductType">
-        <types xsi:type="robochart:TypeRef">
-          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-        </types>
-        <types xsi:type="robochart:TypeRef">
-          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-        </types>
-        <types xsi:type="robochart:TypeRef">
-          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-        </types>
-      </type>
-    </events>
-  </interfaces>
-  <interfaces name="Adaptation_AnalysisResults">
-    <variableList>
-      <vars name="averageUncertainty_var">
-        <type xsi:type="robochart:TypeRef">
-          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/nat"/>
-        </type>
-      </vars>
-    </variableList>
-  </interfaces>
-  <interfaces name="Adaptation_PlanData_Execute_events">
-    <events name="estimatedLight_Execute">
-      <type xsi:type="robochart:TypeRef">
-        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-      </type>
-    </events>
-    <events name="get_estimatedLight_Execute"/>
-    <events name="proposedPlan_Execute">
-      <type xsi:type="robochart:TypeRef" ref="//@types.4"/>
-    </events>
-    <events name="get_proposedPlan_Execute"/>
-    <events name="triedThirdModel_Execute">
-      <type xsi:type="robochart:TypeRef">
-        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/boolean"/>
-      </type>
-    </events>
-    <events name="get_triedThirdModel_Execute"/>
-  </interfaces>
-  <interfaces name="Adaptation_InputVars">
-    <variableList>
-      <vars name="imageTaken_data">
-        <type xsi:type="robochart:TypeRef" ref="//@types.3"/>
-      </vars>
-    </variableList>
-    <variableList>
-      <vars name="modelChanged_data">
-        <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
-      </vars>
-    </variableList>
-  </interfaces>
-  <interfaces name="Adaptation_AnalysisResults_events">
-    <events name="averageUncertainty">
-      <type xsi:type="robochart:TypeRef">
-        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/nat"/>
-      </type>
-    </events>
-    <events name="get_averageUncertainty"/>
-  </interfaces>
-  <interfaces name="IAdaptation"/>
-  <interfaces name="Adaptation_PlanData_Legitimate_events">
-    <events name="estimatedLight_Legitimate">
-      <type xsi:type="robochart:TypeRef">
-        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-      </type>
-    </events>
-    <events name="get_estimatedLight_Legitimate"/>
-    <events name="proposedPlan_Legitimate">
-      <type xsi:type="robochart:TypeRef" ref="//@types.4"/>
-    </events>
-    <events name="get_proposedPlan_Legitimate"/>
-    <events name="triedThirdModel_Legitimate">
-      <type xsi:type="robochart:TypeRef">
-        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/boolean"/>
-      </type>
-    </events>
-    <events name="get_triedThirdModel_Legitimate"/>
-  </interfaces>
-  <interfaces name="Adaptation_RecordedData_Legitimate_events">
-    <events name="images_Legitimate">
-      <type xsi:type="robochart:SeqType">
-        <domain xsi:type="robochart:TypeRef" ref="//@types.3"/>
-      </type>
-    </events>
-    <events name="get_images_Legitimate"/>
-    <events name="currentModel_Legitimate">
-      <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
-    </events>
-    <events name="get_currentModel_Legitimate"/>
   </interfaces>
   <interfaces name="Adaptation_VerificationInfo_ext_events">
     <events name="newAverageUncertainty_ext">
@@ -327,6 +164,186 @@
     </events>
     <events name="get_newPosition_ext"/>
   </interfaces>
+  <interfaces name="Adaptation_VerificationInfo_set_events">
+    <events name="set_newAverageUncertainty">
+      <type xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+      </type>
+    </events>
+    <events name="set_newPosition">
+      <type xsi:type="robochart:ProductType">
+        <types xsi:type="robochart:TypeRef">
+          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+        </types>
+        <types xsi:type="robochart:TypeRef">
+          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+        </types>
+        <types xsi:type="robochart:TypeRef">
+          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+        </types>
+      </type>
+    </events>
+  </interfaces>
+  <interfaces name="Adaptation_RecordedData_Legitimate_events">
+    <events name="images_Legitimate">
+      <type xsi:type="robochart:SeqType">
+        <domain xsi:type="robochart:TypeRef" ref="//@types.3"/>
+      </type>
+    </events>
+    <events name="get_images_Legitimate"/>
+    <events name="currentModel_Legitimate">
+      <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
+    </events>
+    <events name="get_currentModel_Legitimate"/>
+  </interfaces>
+  <interfaces name="Adaptation_RecordedData_Analyse_events">
+    <events name="images_Analyse">
+      <type xsi:type="robochart:SeqType">
+        <domain xsi:type="robochart:TypeRef" ref="//@types.3"/>
+      </type>
+    </events>
+    <events name="get_images_Analyse"/>
+    <events name="currentModel_Analyse">
+      <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
+    </events>
+    <events name="get_currentModel_Analyse"/>
+  </interfaces>
+  <interfaces name="Adaptation_AnalysisResults">
+    <variableList>
+      <vars name="averageUncertainty_var">
+        <type xsi:type="robochart:TypeRef">
+          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+        </type>
+      </vars>
+    </variableList>
+    <variableList>
+      <vars name="latestImage_var">
+        <type xsi:type="robochart:TypeRef" ref="//@types.3"/>
+      </vars>
+    </variableList>
+  </interfaces>
+  <interfaces name="Adaptation_PlanData_Execute_events">
+    <events name="estimatedLight_Execute">
+      <type xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+      </type>
+    </events>
+    <events name="get_estimatedLight_Execute"/>
+    <events name="proposedPlan_Execute">
+      <type xsi:type="robochart:TypeRef" ref="//@types.4"/>
+    </events>
+    <events name="get_proposedPlan_Execute"/>
+    <events name="triedThirdModel_Execute">
+      <type xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/boolean"/>
+      </type>
+    </events>
+    <events name="get_triedThirdModel_Execute"/>
+  </interfaces>
+  <interfaces name="Adaptation_RecordedData_Plan_events">
+    <events name="images_Plan">
+      <type xsi:type="robochart:SeqType">
+        <domain xsi:type="robochart:TypeRef" ref="//@types.3"/>
+      </type>
+    </events>
+    <events name="get_images_Plan"/>
+    <events name="currentModel_Plan">
+      <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
+    </events>
+    <events name="get_currentModel_Plan"/>
+  </interfaces>
+  <interfaces name="Adaptation_AnalysisResults_ext_events">
+    <events name="averageUncertainty_ext">
+      <type xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+      </type>
+    </events>
+    <events name="get_averageUncertainty_ext"/>
+    <events name="latestImage_ext">
+      <type xsi:type="robochart:TypeRef" ref="//@types.3"/>
+    </events>
+    <events name="get_latestImage_ext"/>
+  </interfaces>
+  <interfaces name="Adaptation_PlanData_ext_events">
+    <events name="estimatedLight_ext">
+      <type xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+      </type>
+    </events>
+    <events name="get_estimatedLight_ext"/>
+    <events name="proposedPlan_ext">
+      <type xsi:type="robochart:TypeRef" ref="//@types.4"/>
+    </events>
+    <events name="get_proposedPlan_ext"/>
+    <events name="triedThirdModel_ext">
+      <type xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/boolean"/>
+      </type>
+    </events>
+    <events name="get_triedThirdModel_ext"/>
+  </interfaces>
+  <interfaces name="Adaptation_VerificationInfo_events">
+    <events name="newAverageUncertainty">
+      <type xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+      </type>
+    </events>
+    <events name="get_newAverageUncertainty"/>
+    <events name="newPosition">
+      <type xsi:type="robochart:ProductType">
+        <types xsi:type="robochart:TypeRef">
+          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+        </types>
+        <types xsi:type="robochart:TypeRef">
+          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+        </types>
+        <types xsi:type="robochart:TypeRef">
+          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+        </types>
+      </type>
+    </events>
+    <events name="get_newPosition"/>
+  </interfaces>
+  <interfaces name="Adaptation_VerificationInfo_Plan_events">
+    <events name="newAverageUncertainty_Plan">
+      <type xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+      </type>
+    </events>
+    <events name="get_newAverageUncertainty_Plan"/>
+    <events name="newPosition_Plan">
+      <type xsi:type="robochart:ProductType">
+        <types xsi:type="robochart:TypeRef">
+          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+        </types>
+        <types xsi:type="robochart:TypeRef">
+          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+        </types>
+        <types xsi:type="robochart:TypeRef">
+          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+        </types>
+      </type>
+    </events>
+    <events name="get_newPosition_Plan"/>
+  </interfaces>
+  <interfaces name="Adaptation_PlanData_Legitimate_events">
+    <events name="estimatedLight_Legitimate">
+      <type xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+      </type>
+    </events>
+    <events name="get_estimatedLight_Legitimate"/>
+    <events name="proposedPlan_Legitimate">
+      <type xsi:type="robochart:TypeRef" ref="//@types.4"/>
+    </events>
+    <events name="get_proposedPlan_Legitimate"/>
+    <events name="triedThirdModel_Legitimate">
+      <type xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/boolean"/>
+      </type>
+    </events>
+    <events name="get_triedThirdModel_Legitimate"/>
+  </interfaces>
   <interfaces name="Adaptation_RecordedData_events">
     <events name="images">
       <type xsi:type="robochart:SeqType">
@@ -338,6 +355,83 @@
       <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
     </events>
     <events name="get_currentModel"/>
+  </interfaces>
+  <interfaces name="Adaptation_AnalysisResults_events">
+    <events name="averageUncertainty">
+      <type xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+      </type>
+    </events>
+    <events name="get_averageUncertainty"/>
+    <events name="latestImage">
+      <type xsi:type="robochart:TypeRef" ref="//@types.3"/>
+    </events>
+    <events name="get_latestImage"/>
+  </interfaces>
+  <interfaces name="Adaptation_PlanData_set_events">
+    <events name="set_estimatedLight">
+      <type xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+      </type>
+    </events>
+    <events name="set_proposedPlan">
+      <type xsi:type="robochart:TypeRef" ref="//@types.4"/>
+    </events>
+    <events name="set_triedThirdModel">
+      <type xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/boolean"/>
+      </type>
+    </events>
+  </interfaces>
+  <interfaces name="Adaptation_InputVars">
+    <variableList>
+      <vars name="imageTaken_data">
+        <type xsi:type="robochart:TypeRef" ref="//@types.3"/>
+      </vars>
+    </variableList>
+    <variableList>
+      <vars name="modelChanged_data">
+        <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
+      </vars>
+    </variableList>
+  </interfaces>
+  <interfaces name="Adaptation_AnalysisResults_Legitimate_events">
+    <events name="averageUncertainty_Legitimate">
+      <type xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+      </type>
+    </events>
+    <events name="get_averageUncertainty_Legitimate"/>
+    <events name="latestImage_Legitimate">
+      <type xsi:type="robochart:TypeRef" ref="//@types.3"/>
+    </events>
+    <events name="get_latestImage_Legitimate"/>
+  </interfaces>
+  <interfaces name="Adaptation_PlanData">
+    <variableList>
+      <vars name="estimatedLight_var">
+        <type xsi:type="robochart:TypeRef">
+          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+        </type>
+      </vars>
+    </variableList>
+    <variableList>
+      <vars name="proposedPlan_var">
+        <type xsi:type="robochart:TypeRef" ref="//@types.4"/>
+      </vars>
+    </variableList>
+    <variableList>
+      <vars name="triedThirdModel_var">
+        <type xsi:type="robochart:TypeRef">
+          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/boolean"/>
+        </type>
+      </vars>
+    </variableList>
+  </interfaces>
+  <interfaces name="Adaptation_Outputs">
+    <events name="newPlan">
+      <type xsi:type="robochart:TypeRef" ref="//@types.4"/>
+    </events>
   </interfaces>
   <interfaces name="Adaptation_PlanData_events">
     <events name="estimatedLight">
@@ -371,121 +465,51 @@
       </vars>
     </variableList>
   </interfaces>
-  <interfaces name="Adaptation_AnalysisResults_Legitimate_events">
-    <events name="averageUncertainty_Legitimate">
-      <type xsi:type="robochart:TypeRef">
-        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/nat"/>
-      </type>
-    </events>
-    <events name="get_averageUncertainty_Legitimate"/>
-  </interfaces>
-  <interfaces name="Adaptation_PlanData_set_events">
-    <events name="set_estimatedLight">
+  <interfaces name="Adaptation_AnalysisResults_set_events">
+    <events name="set_averageUncertainty">
       <type xsi:type="robochart:TypeRef">
         <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
       </type>
     </events>
-    <events name="set_proposedPlan">
-      <type xsi:type="robochart:TypeRef" ref="//@types.4"/>
-    </events>
-    <events name="set_triedThirdModel">
-      <type xsi:type="robochart:TypeRef">
-        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/boolean"/>
-      </type>
+    <events name="set_latestImage">
+      <type xsi:type="robochart:TypeRef" ref="//@types.3"/>
     </events>
   </interfaces>
-  <interfaces name="Adaptation_PlanData_ext_events">
-    <events name="estimatedLight_ext">
-      <type xsi:type="robochart:TypeRef">
-        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-      </type>
-    </events>
-    <events name="get_estimatedLight_ext"/>
-    <events name="proposedPlan_ext">
-      <type xsi:type="robochart:TypeRef" ref="//@types.4"/>
-    </events>
-    <events name="get_proposedPlan_ext"/>
-    <events name="triedThirdModel_ext">
-      <type xsi:type="robochart:TypeRef">
-        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/boolean"/>
-      </type>
-    </events>
-    <events name="get_triedThirdModel_ext"/>
-  </interfaces>
-  <interfaces name="Adaptation_VerificationInfo">
+  <interfaces name="Adaptation_InputFlags">
     <variableList>
-      <vars name="newAverageUncertainty_var">
+      <vars name="imageTaken_flag">
         <type xsi:type="robochart:TypeRef">
-          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/boolean"/>
         </type>
       </vars>
     </variableList>
     <variableList>
-      <vars name="newPosition_var">
-        <type xsi:type="robochart:ProductType">
-          <types xsi:type="robochart:TypeRef">
-            <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-          </types>
-          <types xsi:type="robochart:TypeRef">
-            <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-          </types>
-          <types xsi:type="robochart:TypeRef">
-            <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-          </types>
-        </type>
-      </vars>
-    </variableList>
-  </interfaces>
-  <interfaces name="Adaptation_AnalysisResults_ext_events">
-    <events name="averageUncertainty_ext">
-      <type xsi:type="robochart:TypeRef">
-        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/nat"/>
-      </type>
-    </events>
-    <events name="get_averageUncertainty_ext"/>
-  </interfaces>
-  <interfaces name="Adaptation_PlanData">
-    <variableList>
-      <vars name="estimatedLight_var">
-        <type xsi:type="robochart:TypeRef">
-          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-        </type>
-      </vars>
-    </variableList>
-    <variableList>
-      <vars name="proposedPlan_var">
-        <type xsi:type="robochart:TypeRef" ref="//@types.4"/>
-      </vars>
-    </variableList>
-    <variableList>
-      <vars name="triedThirdModel_var">
+      <vars name="modelChanged_flag">
         <type xsi:type="robochart:TypeRef">
           <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/boolean"/>
         </type>
       </vars>
     </variableList>
   </interfaces>
-  <interfaces name="Adaptation_VerificationInfo_Plan_events">
-    <events name="newAverageUncertainty_Plan">
+  <interfaces name="Adaptation_AnalysisResults_Plan_events">
+    <events name="averageUncertainty_Plan">
       <type xsi:type="robochart:TypeRef">
         <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
       </type>
     </events>
-    <events name="get_newAverageUncertainty_Plan"/>
-    <events name="newPosition_Plan">
-      <type xsi:type="robochart:ProductType">
-        <types xsi:type="robochart:TypeRef">
-          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-        </types>
-        <types xsi:type="robochart:TypeRef">
-          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-        </types>
-        <types xsi:type="robochart:TypeRef">
-          <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
-        </types>
-      </type>
+    <events name="get_averageUncertainty_Plan"/>
+    <events name="latestImage_Plan">
+      <type xsi:type="robochart:TypeRef" ref="//@types.3"/>
     </events>
-    <events name="get_newPosition_Plan"/>
+    <events name="get_latestImage_Plan"/>
+  </interfaces>
+  <interfaces name="Adaptation_Inputs">
+    <events name="imageTaken">
+      <type xsi:type="robochart:TypeRef" ref="//@types.3"/>
+    </events>
+    <events name="modelChanged">
+      <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
+    </events>
   </interfaces>
   <types xsi:type="robochart:RecordType" name="ImageData">
     <fields name="pixels">
@@ -591,4 +615,28 @@
     <literals name="MoveDown"/>
     <literals name="StopRobot"/>
   </types>
+  <functions name="detectScrews">
+    <type xsi:type="robochart:SeqType">
+      <domain xsi:type="robochart:TypeRef" ref="//@types.2"/>
+    </type>
+    <parameters name="image">
+      <type xsi:type="robochart:TypeRef" ref="//@types.0"/>
+    </parameters>
+    <parameters name="model">
+      <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
+    </parameters>
+  </functions>
+  <functions name="idealLightRange">
+    <type xsi:type="robochart:ProductType">
+      <types xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+      </types>
+      <types xsi:type="robochart:TypeRef">
+        <ref xsi:type="robochart:PrimitiveType" href="platform:/plugin/circus.robocalc.robochart.textual/lib/robochart/core.rct#//types/real"/>
+      </types>
+    </type>
+    <parameters name="model">
+      <type xsi:type="robochart:TypeRef" ref="//@types.1"/>
+    </parameters>
+  </functions>
 </robochart:RCPackage>
