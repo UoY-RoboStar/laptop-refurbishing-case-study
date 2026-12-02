@@ -5,5 +5,11 @@
 #include <set>
 #include <tuple>
  
+enum VisionModel {
+	DimModel, NormalModel, BrightModel
+};
+enum AdaptationPlan {
+	NewModel, MoveDown, StopRobot
+};
 
 #endif

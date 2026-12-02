@@ -1,128 +1,197 @@
 package Adaptation_Legitimate
 
-import Types::* 
+import Types::*
+
 import sequence_toolkit::*
 
-
-function checkImage(image: ImageData, model: nat) : Seq(EstimatedPosition) {
-	precondition size(image.pixels) == image.height
-		/\ (forall i : nat | i >= 1 /\ i <= size(image.pixels) @ size((image.pixels)[i]) == image.width)
-	postcondition forall n : nat | n >= 1 /\ n <= size(result) @ 
-		(result[n].topLeft)[1] >= 1 /\ (result[n].topLeft)[1] <= image.width
-		/\ (result[n].topLeft)[2] >= 1 /\ (result[n].topLeft)[2] <= image.height
-		/\ (result[n].bottomRight)[1] >= 1 /\ (result[n].bottomRight)[1] <= image.width
-		/\ (result[n].bottomRight)[2] >= 1 /\ (result[n].bottomRight)[2] <= image.height
-		/\ result[n].confidence >= 0 /\ result[n].confidence <= 0
-}
-
-
-
-stm Adaptation_Legitimate { 
-	
-	 event verifyPlan
-	 event planAccepted
-	 event planRejected
-	
+stm Adaptation_Legitimate {
 	uses Adaptation_VerificationInfo_events
 	uses Adaptation_VerificationInfo_set_events
 	uses Adaptation_RecordedData_events
-	uses Adaptation_RecordedData
 	uses Adaptation_AnalysisResults_events
-	uses Adaptation_AnalysisResults
 	uses Adaptation_PlanData_events
+	
 	uses Adaptation_PlanData
-
+	uses Adaptation_VerificationInfo
+	uses Adaptation_RecordedData
 	
 	var planLegitimated : boolean
 	
+	event verifyPlan
+	event planAccepted
+	event planRejected
 	
-	const CONFIDENCE_THRESHOLD : real
+	const ADAPTATION_THRESHOLD : real
+	const MOVEMENT_STEP : real
+	const MINIMUM_HEIGHT : real
 	
-	var i : nat
-
+	var legitimationComplete : boolean
+	var model : VisionModel
+	var image : nat, screw : nat
+	var num_uncertainties : nat
+	
 	initial i0
-
-	 state Initialise { 
+	state Initialise {
 	}
-
-	 state WaitForSignal { 
+	state WaitForSignal {
 	}
-
 	state PerformVerification {
-		entry get_imagesWithLight; imagesWithLight?imagesWithLight_var;
-			get_imagesWithPoorLight; imagesWithPoorLight?imagesWithPoorLight_var;
-			get_newModel; newModel?newModel_var
-			
-		initial i0
+		entry legitimationComplete = false;
+			get_proposedPlan; proposedPlan?proposedPlan_var
 		
-		state CheckImages {}
+		initial verificationInitial
 		
-		final f0
-		
-		transition initialise {
-			from i0
-			to CheckImages
-			
-			// assume plan is legitimated until we find a model that doesn't work
-			action i = 1; planLegitimated = true
+		transition initVerification {
+			from verificationInitial
+			to CheckPlan
 		}
 		
-		transition imageToCheck {
-			from CheckImages
-			to CheckImages
-			
-			condition i <= size(imagesWithPoorLight_var)
-			
-			// check if any screws were confidently detected
-			action planLegitimated =
-					let image == (imagesWithLight_var[imagesWithPoorLight_var[i]])[1],
-						newPositions == checkImage(image.image, newModel_var),
-						confidenceCheck == {screw : EstimatedPosition | screw.confidence >= CONFIDENCE_THRESHOLD} @
-					if filter(newPositions, confidenceCheck) == <> then false else planLegitimated end
+		state CheckPlan {}
+		
+		transition newModelDim {
+			from CheckPlan
+			to VerifyNewModel
+			condition proposedPlan_var == AdaptationPlan::NewModel(VisionModel::DimModel)
+			action model = VisionModel::DimModel
 		}
 		
-		transition allImagesChecked {
-			from CheckImages
-			to f0
-			
-			condition i > size(imagesWithPoorLight_var)
+		transition newModelNormal {
+			from CheckPlan
+			to VerifyNewModel
+			condition proposedPlan_var == AdaptationPlan::NewModel(VisionModel::NormalModel)
+			action model = VisionModel::NormalModel
 		}
+		
+		transition newModelBright {
+			from CheckPlan
+			to VerifyNewModel
+			condition proposedPlan_var == AdaptationPlan::NewModel(VisionModel::BrightModel)
+			action model = VisionModel::BrightModel
+		}
+		
+		transition moveDown {
+			from CheckPlan
+			to VerifyMoveDown
+			condition proposedPlan_var == AdaptationPlan::MoveDown
+		}
+		
+		transition stopRobot {
+			from CheckPlan
+			to VerifyStopRobot
+			condition proposedPlan_var == AdaptationPlan::StopRobot
+		}
+		
+		state VerifyNewModel {}
+		
+		transition startVerifyNewModel {
+			from VerifyNewModel
+			to AddImage
+			action get_images; images?images_var; newAverageUncertainty_var = 0; image = 0; num_uncertainties = 0
+		}
+		
+		state AddImage {
+			
+		}
+		
+		state AddUncertainty {
+			
+		}
+		
+		
+		transition addNextImage {
+			from AddImage
+			to AddUncertainty
+			condition image <= size(images_var)
+			action screw = 1
+		}
+		
+		transition addNextUncertainty {
+			from AddUncertainty
+			to AddUncertainty
+			condition screw <= size(images_var[image].screwsDetected)
+			action
+				newAverageUncertainty_var =
+					newAverageUncertainty_var + (images_var[image].screwsDetected)[screw].uncertainty;
+				num_uncertainties = num_uncertainties + 1;
+				screw = screw + 1
+		}
+		
+		transition goToNextImage {
+			from AddUncertainty
+			to AddImage
+			condition screw > size(images_var[image].screwsDetected)
+			action
+				image = image + 1
+		}
+		
+		transition allImagesAdded {
+			from AddImage
+			to verificationFinal
+			condition image > size(images_var)
+			action
+				newAverageUncertainty_var = newAverageUncertainty_var / num_uncertainties;
+				set_newAverageUncertainty!newAverageUncertainty_var;
+				planLegitimated = (newAverageUncertainty_var >= ADAPTATION_THRESHOLD);
+				legitimationComplete = true
+		}
+		
+		state VerifyMoveDown {
+			entry
+				get_images; images?images_var;
+				newPosition_var =
+					let oldPos == last(images_var).position,
+						x == oldPos[1],
+						y == oldPos[2],
+						z == oldPos[3] - MOVEMENT_STEP @
+							(| x, y, z |);
+				set_newPosition!newPosition_var;
+				planLegitimated = (newPosition_var[3] >= MINIMUM_HEIGHT)
+		}
+		
+		transition verifyMoveDownFinished {
+			from VerifyMoveDown
+			to verificationFinal
+			action legitimationComplete = true
+		}
+		
+		state VerifyStopRobot {
+			// unconditionally accept fallback plan
+			entry planLegitimated = true
+		}
+		
+		transition verifyStopRobotFinished {
+			from VerifyStopRobot
+			to verificationFinal
+			action legitimationComplete = true
+		}
+		
+		final verificationFinal
+		
 	}
-
 	transition t0 {
 		from i0
 		to Initialise
 	}
-
 	transition t1 {
 		from Initialise
 		to WaitForSignal
 	}
-
 	transition t2 {
 		from WaitForSignal
 		to PerformVerification
-		trigger verifyPlan 
+		trigger verifyPlan
 	}
-
 	transition t3 {
 		from PerformVerification
 		to WaitForSignal
-		condition 	planLegitimated  
-	
-	  	action planAccepted 
+		condition legitimationComplete /\ planLegitimated
+		action planAccepted
 	}
-
 	transition t4 {
 		from PerformVerification
 		to WaitForSignal
-		condition 	not planLegitimated  
-	
-	  	action planRejected 
+		condition legitimationComplete /\ not planLegitimated
+		action planRejected
 	}
-
-	 
-} 
-
-
+}
 

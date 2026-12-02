@@ -10,8 +10,9 @@ namespace robocalc
 {
 	namespace functions
 	{
-		std::vector<EstimatedPosition> checkImage(ImageData image, unsigned int model);
-		unsigned int predecessor(unsigned int x);
+		double estimateLightLevel(ImageData image);
+		std::vector<EstimatedPosition> detectScrews(ImageData image, VisionModel model);
+		std::tuple<double, double> idealLightRange(VisionModel model);
 		
 		template<typename T>
 		std::set<T> set_union(std::set<T> s1, std::set<T> s2)

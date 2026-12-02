@@ -1,121 +1,100 @@
 package Adaptation_Monitor
 
-import Types::* 
+import Types::*
+import sequence_toolkit::*
 
-
-
-
-
-
-stm Adaptation_Monitor { 
-	
-	 event processedData : ScrewImageData * real * nat
-	
+stm Adaptation_Monitor {
 	uses Adaptation_Inputs
 	uses Adaptation_InputVars
 	uses Adaptation_InputFlags
 	uses Adaptation_RecordedData_events
 	uses Adaptation_RecordedData_set_events
+	
 	uses Adaptation_RecordedData
-	
-	
-	
-	var outputData : ScrewImageData * real * nat 
-	var dataToSend : boolean 
 
+	var outputData : ScrewImageData
+	var dataToSend : boolean
+	
+	event processedData : ScrewImageData
+	
+	const WINDOW_SIZE : nat
+	
 	initial i0
-
-	 state Initialise { 
+	
+	state Initialise {
+		entry currentModel_var = VisionModel::NormalModel
 	}
-
-	 state ReadInput { 
+	
+	state ReadInput {
 	}
-
-	state ProcessData { 
-		entry dataToSend = currentModel_flag /\ imageTaken_flag /\ ambientLight_flag
+	
+	state ProcessData {
+		entry
+			if currentModel_var != modelChanged_data then
+				images_var = <>;
+				currentModel_var = modelChanged_data 
+			else
+				if imageTaken_flag then
+					images_var = (if size(images_var) >= WINDOW_SIZE then tail(images_var) else images_var end) ^ <imageTaken_data>;
+					imageTaken_flag = false;
+					dataToSend = true;
+					outputData = imageTaken_data
+				end
+			end
 	}
-
+	
 	state RecordData {
-		entry if dataToSend then
-			get_imagesWithLight;
-			imagesWithLight?imagesWithLight_var;
-			set_imagesWithLight!(imagesWithLight_var ^ <(| imageTaken_data, ambientLight_data, currentModel_data |)>)
-		end
+		entry set_images!images_var
 	}
-
+	
+	
 	junction j0
-
-	state SendData { 
+	
+	state SendData {
 	}
-
+	
 	transition t0 {
 		from i0
 		to Initialise
 	}
-
 	transition t1 {
 		from Initialise
 		to ReadInput
 	}
-
 	transition t2_imageTaken {
 		from ReadInput
 		to ProcessData
-		trigger imageTaken ? imageTaken_data 
-	  	action imageTaken_flag = 	true  
-	
+		trigger imageTaken ? imageTaken_data
+		action imageTaken_flag = true
 	}
-
-	transition t2_ambientLight {
+	transition t2_modelChanged {
 		from ReadInput
 		to ProcessData
-		trigger ambientLight ? ambientLight_data 
-	  	action ambientLight_flag = 	true  
-	
+		trigger modelChanged ? modelChanged_data
+		action modelChanged_flag = true
 	}
-
-	transition t2_currentModel {
-		from ReadInput
-		to ProcessData
-		trigger currentModel ? currentModel_data 
-	  	action currentModel_flag = 	true  
-	
-	}
-
 	transition t3 {
 		from ProcessData
 		to RecordData
 	}
-
 	transition t4 {
 		from RecordData
 		to j0
 	}
-
 	transition t5 {
 		from j0
 		to SendData
-		condition 	dataToSend  
-	
+		condition dataToSend
 	}
-
 	transition t6 {
 		from j0
 		to ReadInput
-		condition 	not dataToSend  
-	
+		condition not dataToSend
 	}
-
 	transition t7 {
 		from SendData
 		to ReadInput
-	  	action processedData ! 	outputData  
-	 ; dataToSend = 	false  
-	
+		action processedData ! outputData ; dataToSend = false
 	}
-
-	 
-} 
-
-
+}
 
