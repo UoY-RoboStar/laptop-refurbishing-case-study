@@ -102,7 +102,7 @@ stm Adaptation_Legitimate {
 			from AddImage
 			to AddUncertainty
 			condition image <= size(images_var)
-			action screw = 1
+			action screw = 1; images_var[image].screwsDetected = detectScrews(images_var[image].image, model)
 		}
 		
 		transition addNextUncertainty {
@@ -131,7 +131,7 @@ stm Adaptation_Legitimate {
 			action
 				newAverageUncertainty_var = newAverageUncertainty_var / num_uncertainties;
 				set_newAverageUncertainty!newAverageUncertainty_var;
-				planLegitimated = (newAverageUncertainty_var >= ADAPTATION_THRESHOLD);
+				planLegitimated = (newAverageUncertainty_var < ADAPTATION_THRESHOLD);
 				legitimationComplete = true
 		}
 		
