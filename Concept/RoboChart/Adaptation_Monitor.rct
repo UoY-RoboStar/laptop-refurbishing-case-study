@@ -32,7 +32,8 @@ stm Adaptation_Monitor {
 		entry
 			if currentModel_var != modelChanged_data then
 				images_var = <>;
-				currentModel_var = modelChanged_data 
+				currentModel_var = modelChanged_data;
+				set_currentModel!currentModel_var
 			else
 				if imageTaken_flag then
 					images_var = (if size(images_var) >= WINDOW_SIZE then tail(images_var) else images_var end) ^ <imageTaken_data>;
